@@ -132,15 +132,6 @@ code { font-family: var(--mono); font-size: .9em; color: var(--texto); }
 
 .topo-acoes { display: flex; align-items: center; gap: 14px; }
 
-.status {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-  border: 1px solid var(--linha); border-radius: 999px;
-  font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2);
-}
-.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-3); position: relative; }
-.status[data-estado='online'] i { background: var(--musgo); box-shadow: 0 0 0 0 rgb(163 184 108 / .6); animation: pulso 2.4s infinite; }
-.status[data-estado='offline'] i { background: var(--erro); }
-.status[data-estado='carregando'] i { animation: piscar 1s infinite; }
 
 /* ---------- Rodapé ---------- */
 .rodape {
@@ -168,7 +159,6 @@ dialog.saindo::backdrop { animation: sumir .3s var(--ease) forwards; }
 @keyframes subir { from { opacity: 0; transform: translateY(18px); } }
 
 @media (max-width: 560px) {
-  .status { display: none; }
   .btn { --altura: 40px; padding: 0 14px; }
 }
 

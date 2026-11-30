@@ -28,7 +28,7 @@ async function listar(req, res) {
 async function cadastrar(req, res) {
     try {
         const dados = {
-            nome: limpar(req.body.nome),
+            nome: limpar(req.body.nome)?.toUpperCase(),
             descricao: limpar(req.body.descricao),
             autor: limpar(req.body.autor),
             categoria: limpar(req.body.categoria),
@@ -61,7 +61,39 @@ async function cadastrar(req, res) {
 }
 
 
+// REMOVER LIVRO
+async function remover(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ mensagem: 'ID inválido' });
+        }
+
+        const livro = await Livro.findByPk(id);
+
+        if (!livro) {
+            return res.status(404).json({ mensagem: 'Livro não encontrado' });
+        }
+
+        await livro.destroy();
+
+        return res.status(200).json({
+            mensagem: 'Livro removido com sucesso',
+            id
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            mensagem: 'Erro ao remover livro',
+            erro: error.message
+        });
+    }
+}
+
+
 module.exports = {
     listar,
-    cadastrar
+    cadastrar,
+    remover
 };

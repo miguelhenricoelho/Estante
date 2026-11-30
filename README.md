@@ -16,8 +16,8 @@ Catálogo de livros com **API REST em Node.js** e interface web própria. Os liv
 
 - Catálogo com busca por título ou autor, filtro por categoria e ordenação
 - Capas geradas por código para cada livro, com cor e padrão por categoria
-- Painel de detalhes de cada obra
-- Criar conta e entrar com e-mail e senha; só quem está logado cadastra livros
+- Painel de detalhes de cada obra, com opção de remover o livro (pede confirmação)
+- Criar conta e entrar com e-mail e senha; só quem está logado cadastra ou remove livros
 - Atalhos: `/` foca a busca, `N` abre o cadastro, `Esc` fecha painéis
 
 ![Acervo com filtros](docs/acervo.png)
@@ -28,7 +28,8 @@ Catálogo de livros com **API REST em Node.js** e interface web própria. Os liv
 | --- | --- | --- |
 | GET | `/api` | Status da API |
 | GET | `/api/livros` | Lista os livros |
-| POST | `/api/livros` | Cadastra um livro (`nome` e `autor` obrigatórios) |
+| POST | `/api/livros` | Cadastra um livro (`nome` e `autor` obrigatórios; o nome é salvo em maiúsculas) |
+| DELETE | `/api/livros/:id` | Remove um livro pelo id |
 | GET | `/api/usuarios` | Lista os usuários, sem a senha |
 | POST | `/api/usuarios` | Cria uma conta (e-mail único, senha com 6+ caracteres) |
 | POST | `/api/usuarios/login` | Entra na conta |
@@ -59,7 +60,7 @@ src/
   models/                 livro.js, usuario.js
   controllers/            regras de cada rota
   routes/                 livroRoutes.js, usuarioRoutes.js
-  seed/cadastrarLivros.js 10 livros iniciais
+  seed/cadastrarLivros.js 39 livros iniciais
   server.js
 ```
 
@@ -72,7 +73,7 @@ git clone https://github.com/miguelhenricoelho/estante.git
 cd estante
 npm install
 cp .env.example .env    # preencha com os dados do seu banco
-npm run seed            # cadastra os 10 livros iniciais
+npm run seed            # cadastra os 39 livros iniciais
 npm run dev
 ```
 

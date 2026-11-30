@@ -7,24 +7,15 @@ import { iniciarDetalhes } from '../detalhes/detalhes.js';
 import { iniciarCadastro } from '../cadastro/cadastro.js';
 import { iniciarConta } from '../conta/conta.js';
 
-const status = document.getElementById('status');
 const topo = document.getElementById('topo');
-
-function definirStatus(tipo, texto) {
-  status.dataset.estado = tipo;
-  status.querySelector('span').textContent = texto;
-}
 
 async function carregar() {
   atualizar({ carregando: true, erro: null });
-  definirStatus('carregando', 'Conectando…');
   try {
     const livros = await listarLivros();
     atualizar({ livros, carregando: false });
-    definirStatus('online', 'Banco conectado');
   } catch (erro) {
     atualizar({ carregando: false, erro: erro.message || 'Falha de conexão' });
-    definirStatus('offline', 'Sem conexão');
   }
 }
 

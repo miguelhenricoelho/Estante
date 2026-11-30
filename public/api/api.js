@@ -29,6 +29,14 @@ export async function cadastrarLivro(dados) {
   return corpo.livro;
 }
 
+export async function removerLivro(id) {
+  const resposta = await fetch(`${LIVROS}/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { Accept: 'application/json' }
+  });
+  return lerResposta(resposta);
+}
+
 // ---------- Usuários ----------
 export async function criarConta(dados) {
   const corpo = await enviarJSON(USUARIOS, dados);
